@@ -15,9 +15,11 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
+  const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+
   const login = async (email, password) => {
     try {
-      const { data } = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      const { data } = await axios.post(`${API_URL}/auth/login`, { email, password });
       setUser(data);
       localStorage.setItem('userInfo', JSON.stringify(data));
       return { success: true };
@@ -28,7 +30,7 @@ export const AuthProvider = ({ children }) => {
 
   const signup = async (username, email, password) => {
     try {
-      const { data } = await axios.post('http://localhost:5000/api/auth/signup', { username, email, password });
+      const { data } = await axios.post(`${API_URL}/auth/signup`, { username, email, password });
       setUser(data);
       localStorage.setItem('userInfo', JSON.stringify(data));
       return { success: true };
@@ -40,7 +42,7 @@ export const AuthProvider = ({ children }) => {
   const updateGoal = async (goalName, goalAmount) => {
     try {
       const { data } = await axios.put(
-        'http://localhost:5000/api/auth/goal', 
+        `${API_URL}/auth/goal`, 
         { goalName, goalAmount },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
