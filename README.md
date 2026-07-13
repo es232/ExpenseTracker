@@ -63,7 +63,7 @@ A modern, full-stack MERN (MongoDB, Express, React, Node.js) web application to 
 ## Usage
 
 1. Once both servers are running, open your browser and go to the frontend URL (typically `http://localhost:5173`).
-2. Create a new account using the **Sign Up** page.
+2. Create a new account using the Sign Up page.
 3. Add your income and expenses to track your balance!
 
 ## Built With
